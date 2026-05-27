@@ -90,15 +90,16 @@ class TestGravityGolfSolver(unittest.TestCase):
         new_grid, status = apply_gravity(grid)
         self.assertEqual(status, 'won')
 
-    def test_solver_immediate_win(self):
-        # Ball starts floating above the hole, so initial gravity wins without any moves
+    def test_solver_floating_ball_needs_rotation(self):
+        # Ball starts floating above the hole, but since it stays on its tee initially,
+        # it does not win in 0 steps. It requires L, R or R, L (2 steps) to solve.
         grid = (
             ('X', 'o', 'X'),
             ('X', 'P', 'X'),
             ('X', 'X', 'X')
         )
         solution = solve_maze(grid)
-        self.assertEqual(solution, [])
+        self.assertIn(solution, [['L', 'R'], ['R', 'L']])
 
     def test_solver_one_step_cw(self):
         # X X X

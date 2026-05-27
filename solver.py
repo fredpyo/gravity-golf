@@ -128,16 +128,9 @@ def solve_maze(initial_grid):
     Finds the shortest sequence of L/R moves to guide the ball to the hole.
     Uses BFS to guarantee the shortest path.
     """
-    # 1. Apply initial gravity before any rotations
-    stable_grid, status = apply_gravity(initial_grid)
-    if status == 'won':
-        return []
-    if status == 'lost':
-        return None
-
     # BFS queue stores (grid_state, path_taken)
-    queue = deque([(stable_grid, [])])
-    visited = {stable_grid}
+    queue = deque([(initial_grid, [])])
+    visited = {initial_grid}
 
     explored_count = 0
 

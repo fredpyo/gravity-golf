@@ -11,7 +11,7 @@ The game is played on a grid of W x H tiles:
 - **`P` (Hole)**: The target destination.
 
 ### Controls & Physics
-1. **Initial Gravity**: The ball starts falling immediately from its initial position *before* any rotation moves are made.
+1. **Tee Start (No Initial Gravity)**: The ball starts on its "tee" (initial position) and remains stationary *until* you make your first rotation move.
 2. **Rotations**: The only way to move the ball is to rotate the grid 90 degrees in either direction:
    - **`L`**: Counter-clockwise (CCW) rotation.
    - **`R`**: Clockwise (CW) rotation.
